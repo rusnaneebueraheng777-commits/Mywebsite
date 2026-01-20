@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="mystyle2.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BMI Calculator - เครื่องคำนวณดัชนีมวลกาย</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+ 
+</head>
+<body>
+  <div class="container">
+    <h2>💪 BMI Calculator</h2>
+    <p class="subtitle">เครื่องคำนวณดัชนีมวลกาย</p>
+
+    <div class="criteria-box">
+      <h3>📊 เกณฑ์การประเมิน BMI</h3>
+      <div class="criteria-item">
+        <div class="icon underweight">📉</div>
+        <span><strong>น้ำหนักต่ำกว่าเกณฑ์:</strong> BMI < 18.5</span>
+      </div>
+      <div class="criteria-item">
+        <div class="icon normal">✅</div>
+        <span><strong>น้ำหนักปกติ:</strong> BMI 18.5 - 24.9</span>
+      </div>
+      <div class="criteria-item">
+        <div class="icon overweight">⚠️</div>
+        <span><strong>น้ำหนักเกิน:</strong> BMI 25.0 - 29.9</span>
+      </div>
+      <div class="criteria-item">
+        <div class="icon obese">🔴</div>
+        <span><strong>อ้วน:</strong> BMI ≥ 30.0</span>
+      </div>
+    </div>
+
+    <form>
+      <div class="form-group">
+        <label for="fname">👤 ชื่อของคุณ:</label>
+        <input type="text" id="fname" name="fname" placeholder="กรอกชื่อ" required>
+      </div>
+
+      <div class="form-group">
+        <label for="weight">⚖️ น้ำหนัก (กิโลกรัม):</label>
+        <input type="number" id="weight" name="weight" placeholder="เช่น 65" step="0.1" min="1" max="300" required>
+      </div>
+
+      <div class="form-group">
+        <label for="height">📏 ส่วนสูง (เซนติเมตร):</label>
+        <input type="number" id="height" name="height" placeholder="เช่น 170" step="0.1" min="50" max="250" required>
+      </div>
+
+      <input type="button" value="🔍 คำนวณ BMI" onclick="compute()">
+    </form>
+
+    <div class="result-container" id="resultContainer">
+      <div class="result-bmi" id="bmiValue">--</div>
+      <div class="result-category" id="bmiCategory">--</div>
+      <div class="result-message" id="bmiMessage">--</div>
+
+      <div class="bmi-chart">
+        <div class="bmi-bar">
+          <div class="bmi-indicator" id="bmiIndicator"></div>
+        </div>
+        <div class="bmi-labels">
+          <span>ต่ำ</span>
+          <span>ปกติ</span>
+          <span>เกิน</span>
+          <span>อ้วน</span>
+        </div>
+      </div>
+
+      <div class="health-tips" id="healthTips">
+        <!-- Tips will be inserted here -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function compute() {
+      // Get values
+      const name = document.getElementById("fname").value.trim();
+      const weight = document.getElementById("weight").value;
+      const height = document.getElementById("height").value;
+
+      // Validate name
+      if (!name) {
+        alert("❌ กรุณากรอกชื่อของคุณ");
+        return;
+      }
+
+      // Validate weight
+      if (!weight || weight === "") {
+        alert("❌ กรุณากรอกน้ำหนัก");
+        return;
+      }
+
+      const wgt = parseFloat(weight);
+      if (isNaN(wgt) || wgt <= 0 || wgt > 300) {
+        alert("❌ น้ำหนักไม่ถูกต้อง กรุณากรอกค่าระหว่าง 1-300 กก.");
+        return;
+      }
+
+      // Validate height
+      if (!height || height === "") {
+        alert("❌ กรุณากรอกส่วนสูง");
+        return;
+      }
+
+      const hgt = parseFloat(height);
+      if (isNaN(hgt) || hgt <= 0 || hgt > 250) {
+        alert("❌ ส่วนสูงไม่ถูกต้อง กรุณากรอกค่าระหว่าง 50-250 ซม.");
+        return;
+      }
+
+      // Calculate BMI
+      const bmi = wgt / ((hgt / 100) ** 2);
+      const bmiRounded = bmi.toFixed(1);
+
+      // Determine category and style
+      let category, categoryClass, message, tips, indicatorPosition;
+
+      if (bmi < 18.5) {
+        category = "น้ำหนักต่ำกว่าเกณฑ์ 📉";
+        categoryClass = "underweight";
+        message = `สวัสดี ${name} 👋<br>BMI ของคุณอยู่ในเกณฑ์น้ำหนักต่ำกว่ามาตรฐาน`;
+        indicatorPosition = (bmi / 18.5) * 25; // 0-25% of bar
+        tips = `
+          <h4>💡 คำแนะนำสำหรับคุณ:</h4>
+          <ul>
+            <li>รับประทานอาหารให้ครบ 5 หมู่ และเพิ่มปริมาณแคลอรี</li>
+            <li>เน้นโปรตีนจากเนื้อสัตว์ ไข่ นม และถั่วต่างๆ</li>
+            <li>ออกกำลังกายเพื่อเพิ่มมวลกล้ามเนื้อ</li>
+            <li>หลีกเลี่ยงความเครียดและพักผ่อนให้เพียงพอ</li>
+            <li>ปรึกษาแพทย์หรือนักโภชนาการเพื่อแผนเพิ่มน้ำหนัก</li>
+          </ul>
+        `;
+      } else if (bmi >= 18.5 && bmi < 25.0) {
+        category = "น้ำหนักปกติ ✅";
+        categoryClass = "normal";
+        message = `ยินดีด้วย ${name}! 🎉<br>BMI ของคุณอยู่ในเกณฑ์ปกติ รักษาสุขภาพให้ดีต่อไปนะ`;
+        indicatorPosition = 25 + ((bmi - 18.5) / (25 - 18.5)) * 25; // 25-50% of bar
+        tips = `
+          <h4>💡 คำแนะนำในการรักษาสุขภาพ:</h4>
+          <ul>
+            <li>รักษาน้ำหนักให้คงที่ด้วยการกินอาหารสมดุล</li>
+            <li>ออกกำลังกายสม่ำเสมออย่างน้อยสัปดาห์ละ 3-5 ครั้ง</li>
+            <li>ดื่มน้ำเปล่าวันละ 8-10 แก้ว</li>
+            <li>นอนหลับพักผ่อนให้เพียงพอ 7-9 ชั่วโมงต่อวัน</li>
+            <li>ตรวจสุขภาพประจำปีเพื่อติดตามสภาพร่างกาย</li>
+          </ul>
+        `;
+      } else if (bmi >= 25.0 && bmi < 30.0) {
+        category = "น้ำหนักเกิน ⚠️";
+        categoryClass = "overweight";
+        message = `สวัสดี ${name} 👋<br>BMI ของคุณอยู่ในเกณฑ์น้ำหนักเกิน ควรเริ่มดูแลสุขภาพให้มากขึ้น`;
+        indicatorPosition = 50 + ((bmi - 25) / (30 - 25)) * 25; // 50-75% of bar
+        tips = `
+          <h4>💡 คำแนะนำสำหรับการลดน้ำหนัก:</h4>
+          <ul>
+            <li>ลดปริมาณแคลอรีที่ได้รับวันละ 300-500 แคลอรี</li>
+            <li>เน้นผัก ผลไม้ และเพิ่มโปรตีนจากพืช</li>
+            <li>ออกกำลังกายแบบแอโรบิก 30-60 นาที วันละ 5 วัน</li>
+            <li>หลีกเลี่ยงอาหารทอด ของหวาน และเครื่องดื่มที่มีน้ำตาล</li>
+            <li>ตั้งเป้าหมายลดน้ำหนัก 0.5-1 กก. ต่อสัปดาห์</li>
+          </ul>
+        `;
+      } else {
+        category = "อ้วน 🔴";
+        categoryClass = "obese";
+        message = `สวัสดี ${name} 👋<br>BMI ของคุณอยู่ในเกณฑ์อ้วน ควรปรึกษาแพทย์เพื่อวางแผนการดูแลสุขภาพ`;
+        indicatorPosition = 75 + Math.min(((bmi - 30) / 10) * 25, 25); // 75-100% of bar
+        tips = `
+          <h4>💡 คำแนะนำสำหรับคุณ:</h4>
+          <ul>
+            <li>ปรึกษาแพทย์หรือนักโภชนาการเพื่อวางแผนลดน้ำหนักที่เหมาะสม</li>
+            <li>เริ่มต้นด้วยการปรับพฤติกรรมการกินและออกกำลังกายเบาๆ</li>
+            <li>ตรวจสุขภาพเพื่อหาภาวะแทรกซ้อน เช่น เบาหวาน ความดันโลหิตสูง</li>
+            <li>ตั้งเป้าหมายระยะยาวและค่อยๆ ลดน้ำหนักอย่างต่อเนื่อง</li>
+            <li>หาการสนับสนุนจากครอบครัวและเพื่อนเพื่อกำลังใจ</li>
+          </ul>
+        `;
+      }
+
+      // Update results
+      document.getElementById("bmiValue").textContent = bmiRounded;
+      
+      const categoryElement = document.getElementById("bmiCategory");
+      categoryElement.textContent = category;
+      categoryElement.className = `result-category ${categoryClass}`;
+      
+      document.getElementById("bmiMessage").innerHTML = message;
+      document.getElementById("healthTips").innerHTML = tips;
+
+      // Update indicator position
+      const indicator = document.getElementById("bmiIndicator");
+      indicator.style.left = indicatorPosition + "%";
+
+      // Show result container
+      document.getElementById("resultContainer").classList.add("show");
+
+      // Smooth scroll to result
+      document.getElementById("resultContainer").scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Allow Enter key to submit
+    document.querySelectorAll('input').forEach(input => {
+      input.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          compute();
+        }
+      });
+    });
+  </script>
+</body>
+</html>

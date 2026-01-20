@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Odd-Even & Prime Table</title>
+    <!-- ลิงก์ไฟล์ CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+
+    <script>
+        function isPrimeSimple(num) {
+            if (num <= 1) return false;
+            if (num === 2) return true;
+            if (num % 2 === 0) return false;
+            for (let i = 3; i <= Math.sqrt(num); i += 2) {
+                if (num % i === 0) return false;
+            }
+            return true;
+        }
+
+        function OddEven(OV) {
+            return OV % 2 === 0 ? "Even" : "Odd"; 
+        }
+
+        function generateTable() {
+            let np = 0, ov = 0, ev = 0;
+            let text = `<div class="card"><h3>ODD-EVEN Numbers</h3><p>From 1 - 100</p>`;
+            text += "<table>";
+            text += "<tr><th>Numbers</th><th>ODD/EVEN</th><th>Prime</th></tr>";
+
+            for (let i = 1; i <= 100; i++) {
+                let oe = OddEven(i);
+                let oeClass = (oe === "Odd") ? "odd" : "even";
+                let primeFlag = isPrimeSimple(i);
+
+                text += "<tr>";
+                text += `<td>${i}</td>`;
+                text += `<td class="${oeClass}">${oe.toUpperCase()}</td>`;
+
+                if (oe === "Odd") ov++; else ev++;
+
+                if (primeFlag) {
+                    if (oe === "Odd") {
+                        text += `<td class="highlight">Y</td>`;
+                    } else {
+                        text += `<td class="prime">Y</td>`;
+                    }
+                    np++;
+                } else {
+                    text += "<td>N</td>";
+                }
+                text += "</tr>";
+            }
+
+            text += "</table>";
+            text += `<div class="summary">Total prime = ${np} numbers</div>`;
+            text += `<div class="summary">Total odd = ${ov} numbers</div>`;
+            text += `<div class="summary">Total even = ${ev} numbers</div>`;
+            text += "</div>";
+            document.getElementById("demo").innerHTML = text;
+        }
+    </script>
+</head>
+<body onload="generateTable()">
+
+<h1>แบบฝึกหัดการวนซ้ำ</h1>
+<h2>For Loop</h2>
+<p>วนแสดงตารางตัวเลขจำนวนเต็ม คู่ หรือ คี่</p>
+
+<div id="demo"></div>
+
+</body>
+</html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+   <link rel="stylesheet" href="mystyle.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elnee : Calculator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+  <div class="calculator">
+    <div class="header">
+      <h2>🧮 Calculator</h2>
+      <p class="subtitle">Calculate by JavaScript, @Elnee</p>
+    </div>
+    <div class="display">
+      <input type="text" id="rs" placeholder="0" readonly>
+    </div>
+    <div class="error-message" id="errorMsg">⚠️ ข้อมูลไม่ถูกต้อง</div>
+    <div class="buttons-container">
+      <div class="buttons">
+        <button class="calc-btn btn-function" onclick="threePow()">x³</button>
+        <button class="calc-btn btn-function" onclick="square()">x²</button>
+        <button class="calc-btn btn-operator" onclick="addExp('(')">(</button>
+        <button class="calc-btn btn-operator" onclick="addExp(')')">)</button>
+        <button class="calc-btn btn-clear" onclick="clearDisplay()">C</button>
+        <button class="calc-btn btn-clear" onclick="backspace()">⌫</button>
+        <button class="calc-btn btn-function" onclick="addExp('**')">^</button>
+        <button class="calc-btn btn-operator" onclick="addExp('/')">/</button>
+        <button class="calc-btn btn-operator" onclick="addExp('+')">+</button>
+        <button class="calc-btn btn-number" onclick="addExp('1')">1</button>
+        <button class="calc-btn btn-number" onclick="addExp('2')">2</button>
+        <button class="calc-btn btn-number" onclick="addExp('3')">3</button>
+        <button class="calc-btn btn-function" onclick="sinFunc()">sin</button>
+        <button class="calc-btn btn-operator" onclick="addExp('%')">%</button>
+        <button class="calc-btn btn-operator" onclick="addExp('-')">-</button>
+        <button class="calc-btn btn-number" onclick="addExp('4')">4</button>
+        <button class="calc-btn btn-number" onclick="addExp('5')">5</button>
+        <button class="calc-btn btn-number" onclick="addExp('6')">6</button>
+        <button class="calc-btn btn-function" onclick="cosFunc()">cos</button>
+        <button class="calc-btn btn-function" onclick="sqrtFunc()">√</button>
+        <button class="calc-btn btn-operator" onclick="addExp('*')">×</button>
+        <button class="calc-btn btn-number" onclick="addExp('7')">7</button>
+        <button class="calc-btn btn-number" onclick="addExp('8')">8</button>
+        <button class="calc-btn btn-number" onclick="addExp('9')">9</button>
+        <button class="calc-btn btn-number btn-zero" onclick="addExp('0')">0</button>
+        <button class="calc-btn btn-number" onclick="addExp('00')">00</button>
+        <button class="calc-btn btn-number" onclick="addExp('.')">.</button>
+        <button class="calc-btn btn-equal" onclick="calculate()">=</button>
+        <button class="calc-btn btn-function" onclick="tanFunc()">tan</button>
+        <button class="calc-btn btn-function" onclick="logFunc()">log</button>
+        <button class="calc-btn btn-function" onclick="lnFunc()">ln</button>
+        <button class="calc-btn btn-function" onclick="expFunc()">eˣ</button>
+        <button class="calc-btn btn-function" onclick="piFunc()">π</button>
+        <button class="calc-btn btn-function" onclick="eFunc()">e</button>
+        <button class="calc-btn btn-function" onclick="asinFunc()">asin</button>
+        <button class="calc-btn btn-function" onclick="acosFunc()">acos</button>
+        <button class="calc-btn btn-function" onclick="atanFunc()">atan</button>
+        <button class="calc-btn btn-function" onclick="absFunc()">|x|</button>
+        <button class="calc-btn btn-function" onclick="factorialFunc()">x!</button>
+        <button class="calc-btn btn-function" onclick="invFunc()">1/x</button>
+        <button class="calc-btn btn-function" onclick="cbrtFunc()">∛</button>
+        <button class="calc-btn btn-function" onclick="ceilFunc()">⌈x⌉</button>
+        <button class="calc-btn btn-function" onclick="floorFunc()">⌊x⌋</button>
+        <button class="calc-btn btn-function" onclick="roundFunc()">round</button>
+        <button class="calc-btn btn-function" onclick="randomFunc()">rand</button>
+        <button class="calc-btn btn-function" onclick="percentFunc()">%x</button>
+      </div>
+    </div>
+    <div class="history">
+      <div class="history-title">📜 ประวัติการคำนวณ</div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+  <script>
+    let history = [];
+    function addExp(p)
+     { const d = document.getElementById("rs");
+      d.value = (d.value === "0" || d.value === "") ? p : d.value + p;
+       hideError(); }
+    function calculate()
+     { const d = document.getElementById("rs");
+      let exp = d.value; if (!exp || exp.trim() === "") { showError("กรุณากรอกนิพจน์"); return; } 
+      try { exp = exp.replace(/\^/g, '**'); const r = eval(exp);
+       if (isNaN(r) || !isFinite(r)) { showError("ผลลัพธ์ไม่ถูกต้อง"); 
+       return; } addToHistory(d.value, r); d.value = r; hideError(); } 
+       catch (e) { showError("นิพจน์ไม่ถูกต้อง"); } }
+    function clearDisplay()
+     { document.getElementById("rs").value = "";
+     hideError(); }
+    function backspace()
+     { const d = document.getElementById("rs");
+      d.value = d.value.slice(0, -1); 
+     hideError(); }
+    function square()
+     { const d = document.getElementById("rs");
+      const exp = d.value; if (!exp || exp.trim() === "") 
+      { showError("กรุณากรอกตัวเลข")
+      ; return; }
+       try { const n = parseFloat(exp); const r = Math.pow(n, 2); 
+        addToHistory(`${n}²`, r); d.value = r; hideError(); }
+         catch (e) { showError("ข้อมูลไม่ถูกต้อง"); } }
+    function threePow() 
+    { const d = document.getElementById("rs"); const exp = d.value; if (!exp || exp.trim() === "") 
+    { showError("กรุณากรอกตัวเลข"); return; }
+     try { const n = parseFloat(exp);
+       const r = Math.pow(n, 3);
+       addToHistory(`${n}³`, r); d.value = r; hideError(); } catch (e) { showError("ข้อมูลไม่ถูกต้อง"); } }
+    function cosFunc() 
+    { const d = document.getElementById("rs");
+     const exp = d.value; if (!exp || exp.trim() === "") 
+     { showError("กรุณากรอกตัวเลข"); return; } 
+     try { const n = parseFloat(exp);
+       const r = Math.cos(n);
+       addToHistory(`cos(${n})`, r); d.value = r.toFixed(6); hideError();
+       } catch (e) { showError("ข้อมูลไม่ถูกต้อง"); } }
+   function sinFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.sin(n);
+        addToHistory(`sin(${n})`, r);
+        d.value = r.toFixed(6);
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function sqrtFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        if (n < 0) {
+            showError("ไม่สามารถหารากที่สองของจำนวนลบได้");
+            return;
+        }
+        const r = Math.sqrt(n);
+        addToHistory(`√${n}`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function tanFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.tan(n);
+        addToHistory(`tan(${n})`, r);
+        d.value = r.toFixed(6);
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function logFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        if (n <= 0) {
+            showError("ไม่สามารถหา log ของจำนวนที่น้อยกว่าหรือเท่ากับ 0");
+            return;
+        }
+        const r = Math.log10(n);
+        addToHistory(`log(${n})`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function lnFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        if (n <= 0) {
+            showError("ไม่สามารถหา ln ของจำนวนที่น้อยกว่าหรือเท่ากับ 0");
+            return;
+        }
+        const r = Math.log(n);
+        addToHistory(`ln(${n})`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function expFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.exp(n);
+        addToHistory(`e^${n}`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function piFunc() {
+    addExp(Math.PI.toString());
+}
+
+function eFunc() {
+    addExp(Math.E.toString());
+}
+
+function asinFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        if (n < -1 || n > 1) {
+            showError("ค่าต้องอยู่ระหว่าง -1 ถึง 1");
+            return;
+        }
+        const r = Math.asin(n);
+        addToHistory(`asin(${n})`, r);
+        d.value = r.toFixed(6);
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function acosFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        if (n < -1 || n > 1) {
+            showError("ค่าต้องอยู่ระหว่าง -1 ถึง 1");
+            return;
+        }
+        const r = Math.acos(n);
+        addToHistory(`acos(${n})`, r);
+        d.value = r.toFixed(6);
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function atanFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.atan(n);
+        addToHistory(`atan(${n})`, r);
+        d.value = r.toFixed(6);
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function absFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.abs(n);
+        addToHistory(`|${n}|`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function factorialFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseInt(exp);
+        if (n < 0) {
+            showError("ไม่สามารถหาแฟกทอเรียลของจำนวนลบได้");
+            return;
+        }
+        if (n > 170) {
+            showError("ตัวเลขใหญ่เกินไป");
+            return;
+        }
+        let r = 1;
+        for (let i = 2; i <= n; i++) {
+            r *= i;
+        }
+        addToHistory(`${n}!`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function invFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        if (n === 0) {
+            showError("ไม่สามารถหารด้วย 0 ได้");
+            return;
+        }
+        const r = 1 / n;
+        addToHistory(`1/${n}`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function cbrtFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.cbrt(n);
+        addToHistory(`∛${n}`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function ceilFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.ceil(n);
+        addToHistory(`⌈${n}⌉`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function floorFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.floor(n);
+        addToHistory(`⌊${n}⌋`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function roundFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = Math.round(n);
+        addToHistory(`round(${n})`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function randomFunc() {
+    const r = Math.random();
+    addToHistory(`random()`, r);
+    document.getElementById("rs").value = r;
+    hideError();
+}
+
+function percentFunc() {
+    const d = document.getElementById("rs");
+    const exp = d.value;
+    if (!exp || exp.trim() === "") {
+        showError("กรุณากรอกตัวเลข");
+        return;
+    }
+    try {
+        const n = parseFloat(exp);
+        const r = n / 100;
+        addToHistory(`${n}%`, r);
+        d.value = r;
+        hideError();
+    } catch (e) {
+        showError("ข้อมูลไม่ถูกต้อง");
+    }
+}
+
+function showError(msg) {
+    const e = document.getElementById("errorMsg");
+    e.textContent = `⚠️ ${msg}`;
+    e.style.display = "block";
+    setTimeout(() => { hideError(); }, 3000);
+}
+
+function hideError() {
+    document.getElementById("errorMsg").style.display = "none";
+}
+
+function addToHistory(exp, res) {
+    history.unshift({ exp: exp, res: res });
+    if (history.length > 5) history.pop();
+    updateHistoryDisplay();
+}
+
+function updateHistoryDisplay() {
+    const h = document.getElementById("historyList");
+    if (history.length === 0) {
+        h.innerHTML = '<div class="history-item" style="text-align:center; color:#999;">ยังไม่มีประวัติ</div>';
+        return;
+    }
+    h.innerHTML = history.map(item => `<div class="history-item">${item.exp} = ${item.res}</div>`).join('');
+}
+
+document.addEventListener('keydown', function(e) {
+    const k = e.key;
+    if (!isNaN(k)) {
+        addExp(k);
+    } else if (k === '+' || k === '-' || k === '*' || k === '/') {
+        addExp(k);
+    } else if (k === 'Enter') {
+        e.preventDefault();
+        calculate();
+    } else if (k === 'Backspace') {
+        e.preventDefault();
+        backspace();
+    } else if (k === 'Escape') {
+        clearDisplay();
+    } else if (k === '.') {
+        addExp('.');
+    } else if (k === '(' || k === ')') {
+        addExp(k);
+    }
+});
+
+updateHistoryDisplay();
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Hogwarts Registration Form</title>
+  <link rel="icon" type="image/png" href="โล้โกรร.png">
+  <link rel="stylesheet" href="mystyle.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" 
+rel="stylesheet">
+	<meta charset="UTF-8">
+
+        <script>
+        const otherCheckbox = document.getElementById('otherCheckbox');
+        const otherInput = document.getElementById('otherInput');
+
+        otherCheckbox.addEventListener('change', function () {
+          otherInput.style.display = this.checked ? 'inline-block' : 'none';
+          if (!this.checked) {
+            otherInput.value = ''; // ล้างค่าเมื่อไม่เลือก
+          }
+        });
+      </script>
+
+</head>
+<body  
+     class="form-container
+            body1">
+
+<div  class="divv1">
+    <div class="header">
+        <img src="โล้โกรร.png" alt="proflie" class="logo">
+        <h1 class="div2h1">Hog warts<br>
+       Registration Form</h1>
+      </div>
+
+            <div>
+              <form action="/action_page.php">
+                  <label for="fname"><i class="fa-solid fa-user"></i> First name*:</label><br>
+                  <input type="text" id="fname" name="fname" placeholder="ระบุชื่อ" required><br><br>
+                  <label for="lname"><i class="fa-solid fa-user"></i> Last name*:</label><br>
+                  <input type="text" id="lname" name="lname" placeholder="ระบุนามสกุล" required><br><br>
+
+                  <label for="dob"><i class="fa-solid fa-calendar"></i> Date of Birth:</label><br>
+                  <input type="date" id="dob" name="dob"><br><br>
+
+                  <label for="gender"><i class="fa-solid fa-person"></i><i class="fa-solid fa-person-dress"></i> Gender*:</label><br>
+                    <input type="radio" id="g1" name="gender" value="1">
+                    <label for="gender">ชาย</label><br>
+                    <input type="radio" id="g2" name="gender" value="2">
+                    <label for="gender">หญิง</label><br>
+                    <input type="radio" id="g0" name="gender" value="0" checked>
+                    <label for="gender">ไม่ระบุ</label><br><br>
+
+                <label for="email"><i class="fa-solid fa-envelope"></i> Email:</label><br>
+                    <input type="email" id="em" name="email" placeholder="กรอกEmail"><br><br>
+
+                <label for="tel"><i class="fa-solid fa-phone"></i> Number phone:</label><br>
+                  <input type="tel" id="tel" name="tel" placeholder="กรอกเบอร์โทรศัพท์" pattern="0[0-9]{9}" ><br><br>
+
+                <label for="region"><i class="fa-solid fa-house"></i> Region of Origin:</label><br>
+                    <select id="region" name="region">
+                      <option value="">---กรุณาเลือกภาคที่ออเจ้าอาศัย---</option>
+                      <option value="north">เหนือเจ้า</option>
+                      <option value="northeast">กลางค่ะ/ครับ </option>
+                      <option value="central">อีสานเด้</option>
+                      <option value="south">ใต้นิ้</option>
+                    </select><br><br>
+
+                <label for="address">Current Address:</label><br>
+                    <input type="text" id="address" name="address" placeholder="กรอกที่อยู่ปัจจุบัน" ><br><br>
+
+                <label for="Major">Major*:</label><br>
+                    <input type="text" id="maj" name="major" placeholder="กรอกสาขาที่เรียน" required><br><br>
+                <label for="faculty">Faculty*:</label><br>
+                      <select id="fac" name="faculty" required>
+                      <option value="">---กรุณาเลือกคณะ---</option>
+                      <option value="comsci">คณะวิทยาการสื่อสาร</option>
+                      <option value="edu">คณะศึกษาศาสตร์ </option>
+                      <option value="Art">คณะศิลปกรรมศาสตร์</option>
+                      <option value="hoso">คณะมนุษยศาสตร์และสังคมศาสตร์</option>
+                      <option value="pos">คณะรัฐศาสตร์</option>
+                      <option value="scitech">คณะวิทยาศาสตร์และเทคโนโลยี</option>
+                      <option value="nur">คณะพยาบาลศาสตร์</option>
+                      <option value="islam">คณะวิทยาการอิสลาม</option>
+                    </select><br><br>
+                
+                <label for="reason">เหตุผลที่เลือกเรียนคณะหรือสาขานี้ :</label><br> 
+                    <textarea name="cmt" id="cmt" rows="2" placeholder="กรอกเหตุผล"></textarea><br><br>
+                <label for="channel">ท่านรู้คณะผ่านช่องทางใดบ้าง :</label><br> 
+                    <input type="checkbox" id="cha1" name="cha1" value="web">
+                    <label for="website"> Website</label><br>
+                    <input type="checkbox" id="cha2" name="cha2" value="fac">
+                    <label for="fec"> Fecebook</label><br>
+                    <input type="checkbox" id="cha3" name="cha3" value="friend">
+                    <label for="fri"> เพือนแนะนำ</label><br>
+                    <input type="checkbox" id="cha4" name="cha4" value="school">
+                    <label for="school">แนะแนว/โรงเรียน</label><br>
+                    <input type="checkbox" id="otherCheckbox" value="Other"> อื่น ๆ</label>
+                    <input type="text" id="otherInput" name="other_detail" placeholder="โปรดระบุ" style="display:none; margin-left: 10px;"><br><br>
+                  
+                <button type="submit">submit</button>
+                
+              </form> 
+
+            </div>
+
+<p><i>กรุณากรอกข้อมูลตามความเป็นจริง <br>* คือ จำเป็นต้องกรอก</i></p>
+
+</div>
+<footer><div  class="copyright" style="background-color:#483a29;text-align:center;padding:10px;margin-top:7px;">Hogwarts Registration.com </div>
+</footer>
+
+</body>
+
+</html>

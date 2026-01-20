@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="stylesheet" href="mystyle.css">
+    <title>ระบบตรวจสอบการคืนหนังสือ</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&family=Mitr:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Flatpickr -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/th.js"></script>
+
+  
+</head>
+
+<body>
+    <div class="container">
+        <h2>📚 ระบบตรวจสอบการคืนหนังสือ</h2>
+        <p class="subtitle">Library Return Check System</p>
+
+        <div class="current-date">
+            <p class="current-date-text" id="cdate"></p>
+        </div>
+
+        <div class="info-box">
+            <h3>📋 ข้อมูลการคำนวณ</h3>
+            <ul>
+                <li>ระบบจะคำนวณจำนวนวันที่เกินกำหนด</li>
+                <li>ค่าปรับ: <strong>5 บาท/วัน</strong></li>
+                <li>กรอกวันที่ทั้ง 3 ช่องเพื่อตรวจสอบ</li>
+                <li>ใช้ปฏิทินแบบพุทธศักราช (พ.ศ.)</li>
+            </ul>
+        </div>
+
+        <form>
+            <div class="form-group">
+                <label for="bdate">วันที่ยืม</label>
+                <input type="text" id="bdate" name="bdate" placeholder="คลิกเพื่อเลือกวันที่" required>
+            </div>
+
+            <div class="form-group">
+                <label for="ddate">วันครบกำหนดคืน</label>
+                <input type="text" id="ddate" name="ddate" placeholder="คลิกเพื่อเลือกวันที่" required>
+            </div>
+
+            <div class="form-group">
+                <label for="rdate">วันที่คืนจริง</label>
+                <input type="text" id="rdate" name="rdate" placeholder="คลิกเพื่อเลือกวันที่" required>
+            </div>
+
+            <input type="button" value="🔍 ตรวจสอบการคืน" onclick="checkDate()">
+        </form>
+
+        <div class="result-box" id="resultBox">
+            <h3>📊 ผลการตรวจสอบ</h3>
+            <div class="result-content" id="rs"></div>
+        </div>
+    </div>
+
+    <script>
+        const weekdays = ["อาทิตย์", "จันทร์", "อังคาร", "พุธ", "พฤหัสบดี", "ศุกร์", "เสาร์"];
+        const months = ["มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
+                        "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"];
+
+        function initDate() {
+            const d = new Date();
+            const yyyy = d.getFullYear() + 543;
+            const mm = months[d.getMonth()];
+            const dd = d.getDate();
+            const day = weekdays[d.getDay()];
+            const tdte = `📆 วันนี้: วัน${day} ที่ ${dd} ${mm} พ.ศ. ${yyyy}`;
+            document.getElementById("cdate").innerHTML = tdte;
+        }
+
+        function checkDate() {
+            const bd = document.getElementById("bdate").value;
+            const dd = document.getElementById("ddate").value;
+            const rd = document.getElementById("rdate").value;
+
+            const resultBox = document.getElementById("resultBox");
+            const resultContent = document.getElementById("rs");
+
+            if (!bd || !dd || !rd) {
+                resultContent.className = "result-content result-error";
+                resultContent.innerHTML = "⚠️ กรุณากรอกวันที่ให้ครบทั้ง 3 ช่อง";
+                resultBox.classList.add("show");
+                return;
+            }
+
+            // แปลงวันที่ พ.ศ. → ค.ศ.
+            const toAD = dateStr => {
+                const [day, month, year] = dateStr.split('/');
+                return new Date(year - 543, month - 1, day);
+            };
+
+            const borrow = toAD(bd);
+            const due = toAD(dd);
+            const ret = toAD(rd);
+
+            // ตรวจสอบความถูกต้อง
+            if (due < borrow) {
+                resultContent.className = "result-content result-error";
+                resultContent.innerHTML = "❌ วันกำหนดคืนไม่ถูกต้อง<br>วันกำหนดคืนต้องมาหลังวันยืม";
+                resultBox.classList.add("show");
+                return;
+            }
+
+            if (ret < borrow) {
+                resultContent.className = "result-content result-error";
+                resultContent.innerHTML = "❌ วันคืนไม่ถูกต้อง<br>วันคืนต้องมาหลังวันยืม";
+                resultBox.classList.add("show");
+                return;
+            }
+
+            // คำนวณผล
+            if (ret <= due) {
+                resultContent.className = "result-content result-success";
+                const earlyDays = Math.ceil((due - ret) / (1000 * 60 * 60 * 24));
+                let message = "✅ คืนหนังสือสำเร็จ!<br><br>🎉 คืนตรงเวลา ไม่มีค่าปรับ";
+                
+                if (earlyDays > 0) {
+                    message += `<br><br>📌 คืนก่อนกำหนด ${earlyDays} วัน`;
+                }
+                
+                resultContent.innerHTML = message;
+            } else {
+                const lateDays = Math.ceil((ret - due) / (1000 * 60 * 60 * 24));
+                const fineRate = 5; // บาทต่อวัน
+                const totalFine = lateDays * fineRate;
+
+                resultContent.className = "result-content result-late";
+                resultContent.innerHTML = `
+                    ⚠️ คืนเกินกำหนด!<br><br>
+                    📅 คืนช้ากว่ากำหนด: <strong>${lateDays} วัน</strong>
+                    <div class="fine-detail">
+                        💰 ค่าปรับ: ${fineRate} บาท/วัน<br>
+                        <div class="fine-amount">💳 ยอดค่าปรับทั้งหมด: ${totalFine} บาท</div>
+                    </div>
+                `;
+            }
+
+            resultBox.classList.add("show");
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function initThaiDatePickers() {
+            const config = {
+                locale: 'th',
+                dateFormat: "d/m/Y",
+                altFormat: "j F Y",
+                allowInput: true,
+                onReady: function(selectedDates, dateStr, instance) {
+                    const currentYear = instance.currentYear + 543;
+                    instance.currentYearElement.value = currentYear;
+                },
+                onOpen: function(selectedDates, dateStr, instance) {
+                    const currentYear = instance.currentYear + 543;
+                    instance.currentYearElement.value = currentYear;
+                },
+                onYearChange: function(selectedDates, dateStr, instance) {
+                    const year = parseInt(instance.currentYearElement.value);
+                    instance.currentYearElement.value = year;
+                },
+                onChange: function(selectedDates, dateStr, instance) {
+                    // ซ่อนผลลัพธ์เมื่อมีการเปลี่ยนวันที่
+                    document.getElementById("resultBox").classList.remove("show");
+                }
+            };
+
+            flatpickr("#bdate", config);
+            flatpickr("#ddate", config);
+            flatpickr("#rdate", config);
+        }
+
+        // เริ่มต้นเมื่อโหลดหน้า
+        window.onload = function() {
+            initDate();
+            initThaiDatePickers();
+        };
+
+        // ป้องกันการ submit ด้วย Enter
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && e.target.tagName !== 'BUTTON') {
+                e.preventDefault();
+                checkDate();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Prompt', 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 30px;
+      padding: 40px;
+      max-width: 500px;
+      width: 100%;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: fadeInUp 0.6s ease;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      color: #667eea;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #999;
+      margin-bottom: 30px;
+      font-size: 1.1em;
+    }
+
+    .criteria-box {
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+      padding: 20px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      border: 2px solid rgba(102, 126, 234, 0.2);
+    }
+
+    .criteria-box h3 {
+      color: #667eea;
+      margin-bottom: 15px;
+      font-size: 1.2em;
+    }
+
+    .criteria-item {
+      display: flex;
+      align-items: center;
+      padding: 8px 0;
+      font-size: 0.95em;
+    }
+
+    .criteria-item .icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 12px;
+      font-size: 1.1em;
+    }
+
+    .underweight { background: #e3f2fd; color: #1976d2; }
+    .normal { background: #e8f5e9; color: #388e3c; }
+    .overweight { background: #fff3e0; color: #f57c00; }
+    .obese { background: #ffebee; color: #d32f2f; }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-weight: 600;
+      color: #333;
+      font-size: 1em;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 12px;
+      font-size: 1em;
+      font-family: 'Prompt', sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+    }
+
+    input[type="button"] {
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.2em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Prompt', sans-serif;
+      margin-top: 10px;
+    }
+
+    input[type="button"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    input[type="button"]:active {
+      transform: translateY(0);
+    }
+
+    .result-container {
+      margin-top: 30px;
+      padding: 25px;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+      border-radius: 15px;
+      display: none;
+      animation: slideIn 0.5s ease;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .result-container.show {
+      display: block;
+    }
+
+    .result-bmi {
+      text-align: center;
+      font-size: 3em;
+      font-weight: 700;
+      color: #667eea;
+      margin-bottom: 15px;
+    }
+
+    .result-category {
+      text-align: center;
+      font-size: 1.3em;
+      padding: 15px;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+
+    .result-message {
+      text-align: center;
+      font-size: 1em;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    .bmi-chart {
+      margin-top: 20px;
+      padding: 20px;
+      background: white;
+      border-radius: 12px;
+    }
+
+    .bmi-bar {
+      height: 40px;
+      background: linear-gradient(to right, #1976d2, #388e3c, #f57c00, #d32f2f);
+      border-radius: 20px;
+      position: relative;
+      margin: 20px 0;
+    }
+
+    .bmi-indicator {
+      position: absolute;
+      top: -10px;
+      width: 4px;
+      height: 60px;
+      background: #333;
+      transform: translateX(-2px);
+      transition: left 0.5s ease;
+    }
+
+    .bmi-indicator::after {
+      content: '▼';
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #333;
+      font-size: 1.2em;
+    }
+
+    .bmi-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85em;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    .health-tips {
+      margin-top: 20px;
+      padding: 15px;
+      background: rgba(102, 126, 234, 0.1);
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+    }
+
+    .health-tips h4 {
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+
+    .health-tips ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .health-tips li {
+      padding: 5px 0;
+      padding-left: 25px;
+      position: relative;
+    }
+
+    .health-tips li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #388e3c;
+      font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 25px;
+      }
+
+      h2 {
+        font-size: 2em;
+      }
+
+      .result-bmi {
+        font-size: 2.5em;
+      }
+    }

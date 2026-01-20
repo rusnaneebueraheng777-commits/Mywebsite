@@ -1,0 +1,97 @@
+.body1{
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 100px;
+    font-family: 'Segoe UI', sans-serif;
+}
+.divv1{
+  background-color: rgb(213, 200, 172);
+      border: 2.5px solid rgb(74, 71, 52);
+      border-radius: 10px;
+      padding-bottom: 20px;
+      padding-left: 100px;
+      padding-right: 50px;
+      padding-top: 25px;
+}
+.div2h1{
+          color: rgb(62, 59, 36);
+          text-align: start; 
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+          font-size: 30px;
+          font-weight: bold;
+          letter-spacing: 2px;
+          text-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+          padding: 15px;
+          border-bottom: 3px solid rgb(98, 85, 54);
+}
+
+.itim-regular {
+  font-family: "Itim", cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-size: medium;
+}
+.header {
+  display: flex;
+  align-items: center; /* จัดให้อยู่กึ่งกลางแนวตั้ง */
+  justify-content: center; /* จัดกึ่งกลางหน้ากระดาษ */
+  gap: 15px; /* ระยะห่างระหว่างโลโก้กับข้อความ */
+}
+
+.logo {
+  width: 80px; /* ปรับขนาดโลโก้ */
+  height: auto;
+}
+
+.header h1 {
+  color: rgb(81, 77, 30);
+  font-size: 2em;
+  text-shadow: 2px 2px 4px #00000033;
+}
+.form-container {
+  background-image: url('schoolH.webp');
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  padding: 30px;
+}
+.copyright {
+  position: fixed;
+  bottom: 0;      /* ชิดด้านล่าง */
+  left: 0;        /* ชิดซ้าย */
+  width: 100%;    /* กินเต็มความกว้าง */
+  text-align: center;
+  background-color: rgba(0,0,0,0.6);
+  color: white;
+  padding: 8px;
+  font-size: 14px;
+}
+input, select, textarea {
+  width: 95%;
+  padding: 8px;
+  margin: 8px 0 15px 0;
+  border: 1px solid #493f25;
+  border-radius: 8px;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  width: auto;
+  margin-right: 5px;
+}
+
+input[type="submit"] {
+  background-color: #493f25;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+input[type="submit"]:hover {
+  background-color: #493f25;
+}
+       

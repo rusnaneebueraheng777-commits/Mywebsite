@@ -1,0 +1,103 @@
+body {
+    font-family: "Kanit", sans-serif;
+    background: linear-gradient(135deg, #f6d35c, #f9e99d);
+    color:#362f1a;
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+
+
+h1, h2 {
+    color: #6d5f31;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+}
+
+p {
+    color: #64562a;
+    font-size: 1.1em;
+}
+
+.card {
+    background: #fbfae6;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    width: 80%;
+    max-width: 900px;
+    animation: fadeIn 1s ease;
+}
+
+table {
+    margin: 20px auto;
+    border-collapse: collapse;
+    width: 100%;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+th {
+    background:#f6d35c;
+    color: white;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+tr:nth-child(odd) {
+    background: #ffffff;
+}
+
+tr:hover {
+    background: #fef3c7;
+    transform: scale(1.01);
+    transition: 0.3s ease;
+}
+
+td:nth-child(2) { font-weight: bold; }
+td:nth-child(3) { font-weight: bold; }
+
+.odd {
+    color: #ef4444; /* แดง */
+}
+
+.even {
+    color: #2563eb; /* น้ำเงิน */
+}
+
+.prime {
+    background:#facc15;;
+    border-radius: 6px;
+    padding: 5px;
+    font-weight: bold;
+}
+
+.highlight {
+    background: #facc15; /* เหลืองทอง */
+    font-weight: bold;
+    border-radius: 6px;
+    padding: 5px;
+}
+
+.summary {
+    margin-top: 15px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #111827;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
